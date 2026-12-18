@@ -101,6 +101,7 @@
   <ItemGroup>
     <ClCompile Include="test_calc.cpp" />
     <ClCompile Include="test_cont.cpp" />
+    <ClCompile Include="test_lstack.cpp" />
     <ClCompile Include="test_stack.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
