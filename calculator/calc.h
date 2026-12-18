@@ -2,7 +2,7 @@
 
 #include "../container/cont.h"
 #include "../container/token.h"
-#include "../stack.h"
+#include "../lstack/stack.h"
 
 #include <string>
 #include <iostream>
@@ -15,8 +15,8 @@ using namespace std;
 class Calculator {
 	string infix, postfix;
 	Container<Token> inf, post;
-	TStack<Token> oper;
-	TStack<double> num;
+	LStack<Token> oper;
+	LStack<double> num;
 
 	void infix_to_cont() {
 		inf.Clr();
@@ -91,7 +91,7 @@ class Calculator {
 		if (inf.get_count() <= 2) throw runtime_error("Выражение пустое");
 		
 		int count = inf.get_count();
-		TStack<char> br(count+ 1);
+		LStack<char> br;
 		
 		for (int i = 0; i < count; i++) {
 			Token curr = inf[i];
@@ -123,7 +123,7 @@ class Calculator {
 	}
 
 public:
-	Calculator() : oper(100), num(100) {
+	Calculator() {
 		infix = "";
 		postfix = "";
 		inf.Clr();
@@ -264,7 +264,7 @@ public:
 	string post_to_inf() const {
 		if (post.IsEmpty()) return "";
 		int count = post.get_count();
-		TStack<string> st(count + 1);
+		LStack<string> st;
 
 		for (int i = 0; i < count; i++) {
 			Token curr = post[i];
