@@ -1,5 +1,7 @@
 #pragma once
 #include <string>
+#include <vector>
+#include <cmath>
 #include <msclr/marshal_cppstd.h>
 #include "../calculator/calc.h" 
 
@@ -12,24 +14,15 @@ namespace CppWinForm1 {
 	using namespace System::Data;
 	using namespace System::Drawing;
 
-	/// <summary>
-	/// Summary for MyForm
-	/// </summary>
 	public ref class MyForm : public System::Windows::Forms::Form
 	{
 	public:
 		MyForm(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
 		}
 
 	protected:
-		/// <summary>
-		/// Clean up any resources being used.
-		/// </summary>
 		~MyForm()
 		{
 			if (components)
@@ -38,7 +31,6 @@ namespace CppWinForm1 {
 			}
 		}
 	private: System::Windows::Forms::Label^ label1;
-	protected:
 	private: System::Windows::Forms::TextBox^ textBox1;
 	private: System::Windows::Forms::Button^ button1;
 	private: System::Windows::Forms::TextBox^ textBox2;
@@ -49,18 +41,16 @@ namespace CppWinForm1 {
 	private: System::Windows::Forms::Label^ label6;
 	private: System::Windows::Forms::Label^ label7;
 	private: System::Windows::Forms::Label^ label8;
+	private: System::Windows::Forms::PictureBox^ pictureBox1;
+	private: System::Windows::Forms::Label^ label9;
+	private: System::Windows::Forms::Label^ label10;
+	private: System::Windows::Forms::TextBox^ textBox3;
+	private: System::Windows::Forms::TextBox^ textBox4;
 
 	private:
-		/// <summary>
-		/// Required designer variable.
-		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
-		/// <summary>
-		/// Required method for Designer support - do not modify
-		/// the contents of this method with the code editor.
-		/// </summary>
 		void InitializeComponent(void)
 		{
 			this->label1 = (gcnew System::Windows::Forms::Label());
@@ -74,32 +64,38 @@ namespace CppWinForm1 {
 			this->label6 = (gcnew System::Windows::Forms::Label());
 			this->label7 = (gcnew System::Windows::Forms::Label());
 			this->label8 = (gcnew System::Windows::Forms::Label());
+			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
+			this->label9 = (gcnew System::Windows::Forms::Label());
+			this->label10 = (gcnew System::Windows::Forms::Label());
+			this->textBox3 = (gcnew System::Windows::Forms::TextBox());
+			this->textBox4 = (gcnew System::Windows::Forms::TextBox());
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// label1
 			// 
 			this->label1->AutoSize = true;
-			this->label1->Location = System::Drawing::Point(102, 184);
+			this->label1->Location = System::Drawing::Point(48, 34);
 			this->label1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(188, 33);
 			this->label1->TabIndex = 0;
 			this->label1->Text = L"Выражение: ";
-			this->label1->Click += gcnew System::EventHandler(this, &MyForm::label1_Click);
 			// 
 			// textBox1
 			// 
-			this->textBox1->Location = System::Drawing::Point(309, 184);
-			this->textBox1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->textBox1->Location = System::Drawing::Point(45, 126);
+			this->textBox1->Margin = System::Windows::Forms::Padding(4);
 			this->textBox1->Name = L"textBox1";
-			this->textBox1->Size = System::Drawing::Size(881, 40);
+			this->textBox1->Size = System::Drawing::Size(483, 40);
 			this->textBox1->TabIndex = 1;
+			this->textBox1->Text = L"sin(x) + x^2 / 10";
 			this->textBox1->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &MyForm::textBox1_KeyPress);
 			// 
 			// button1
 			// 
-			this->button1->Location = System::Drawing::Point(655, 262);
-			this->button1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->button1->Location = System::Drawing::Point(328, 262);
+			this->button1->Margin = System::Windows::Forms::Padding(4);
 			this->button1->Name = L"button1";
 			this->button1->Size = System::Drawing::Size(200, 54);
 			this->button1->TabIndex = 2;
@@ -109,28 +105,27 @@ namespace CppWinForm1 {
 			// 
 			// textBox2
 			// 
-			this->textBox2->Location = System::Drawing::Point(309, 269);
-			this->textBox2->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->textBox2->Location = System::Drawing::Point(108, 270);
+			this->textBox2->Margin = System::Windows::Forms::Padding(4);
 			this->textBox2->Name = L"textBox2";
-			this->textBox2->Size = System::Drawing::Size(161, 40);
+			this->textBox2->Size = System::Drawing::Size(88, 40);
 			this->textBox2->TabIndex = 3;
 			this->textBox2->Text = L"0";
 			// 
 			// label2
 			// 
 			this->label2->AutoSize = true;
-			this->label2->Location = System::Drawing::Point(238, 273);
+			this->label2->Location = System::Drawing::Point(48, 273);
 			this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(38, 33);
 			this->label2->TabIndex = 4;
 			this->label2->Text = L"х:";
-			this->label2->Click += gcnew System::EventHandler(this, &MyForm::label2_Click);
 			// 
 			// label3
 			// 
 			this->label3->AutoSize = true;
-			this->label3->Location = System::Drawing::Point(102, 411);
+			this->label3->Location = System::Drawing::Point(46, 405);
 			this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label3->Name = L"label3";
 			this->label3->Size = System::Drawing::Size(307, 33);
@@ -140,7 +135,7 @@ namespace CppWinForm1 {
 			// label4
 			// 
 			this->label4->AutoSize = true;
-			this->label4->Location = System::Drawing::Point(102, 473);
+			this->label4->Location = System::Drawing::Point(46, 467);
 			this->label4->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label4->Name = L"label4";
 			this->label4->Size = System::Drawing::Size(279, 33);
@@ -150,49 +145,100 @@ namespace CppWinForm1 {
 			// label5
 			// 
 			this->label5->AutoSize = true;
-			this->label5->Location = System::Drawing::Point(513, 411);
+			this->label5->Location = System::Drawing::Point(457, 405);
 			this->label5->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label5->Name = L"label5";
-			this->label5->Size = System::Drawing::Size(167, 33);
+			this->label5->Size = System::Drawing::Size(25, 33);
 			this->label5->TabIndex = 7;
-			this->label5->Text = L"результат1";
-			this->label5->Click += gcnew System::EventHandler(this, &MyForm::label5_Click);
+			this->label5->Text = L"-";
 			// 
 			// label6
 			// 
 			this->label6->AutoSize = true;
-			this->label6->Location = System::Drawing::Point(513, 473);
+			this->label6->Location = System::Drawing::Point(457, 467);
 			this->label6->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label6->Name = L"label6";
-			this->label6->Size = System::Drawing::Size(167, 33);
+			this->label6->Size = System::Drawing::Size(25, 33);
 			this->label6->TabIndex = 8;
-			this->label6->Text = L"результат2";
+			this->label6->Text = L"-";
 			// 
 			// label7
 			// 
 			this->label7->AutoSize = true;
-			this->label7->Location = System::Drawing::Point(102, 538);
+			this->label7->Location = System::Drawing::Point(46, 532);
 			this->label7->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label7->Name = L"label7";
 			this->label7->Size = System::Drawing::Size(296, 33);
 			this->label7->TabIndex = 9;
 			this->label7->Text = L"Итоговый результат:";
-			this->label7->Click += gcnew System::EventHandler(this, &MyForm::label7_Click);
 			// 
 			// label8
 			// 
 			this->label8->AutoSize = true;
-			this->label8->Location = System::Drawing::Point(513, 538);
+			this->label8->Location = System::Drawing::Point(457, 532);
 			this->label8->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label8->Name = L"label8";
-			this->label8->Size = System::Drawing::Size(167, 33);
+			this->label8->Size = System::Drawing::Size(25, 33);
 			this->label8->TabIndex = 10;
-			this->label8->Text = L"результат3";
+			this->label8->Text = L"-";
+			// 
+			// pictureBox1
+			// 
+			this->pictureBox1->BackColor = System::Drawing::SystemColors::ButtonHighlight;
+			this->pictureBox1->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->pictureBox1->Location = System::Drawing::Point(749, 34);
+			this->pictureBox1->Name = L"pictureBox1";
+			this->pictureBox1->Size = System::Drawing::Size(598, 327);
+			this->pictureBox1->TabIndex = 11;
+			this->pictureBox1->TabStop = false;
+			// 
+			// label9
+			// 
+			this->label9->AutoSize = true;
+			this->label9->Location = System::Drawing::Point(1099, 398);
+			this->label9->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->label9->Name = L"label9";
+			this->label9->Size = System::Drawing::Size(82, 33);
+			this->label9->TabIndex = 12;
+			this->label9->Text = L"Xmin";
+			// 
+			// label10
+			// 
+			this->label10->AutoSize = true;
+			this->label10->Location = System::Drawing::Point(1099, 460);
+			this->label10->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->label10->Name = L"label10";
+			this->label10->Size = System::Drawing::Size(90, 33);
+			this->label10->TabIndex = 13;
+			this->label10->Text = L"Xmax";
+			// 
+			// textBox3
+			// 
+			this->textBox3->Location = System::Drawing::Point(1259, 395);
+			this->textBox3->Margin = System::Windows::Forms::Padding(4);
+			this->textBox3->Name = L"textBox3";
+			this->textBox3->Size = System::Drawing::Size(88, 40);
+			this->textBox3->TabIndex = 14;
+			this->textBox3->Text = L"-10";
+			// 
+			// textBox4
+			// 
+			this->textBox4->Location = System::Drawing::Point(1259, 460);
+			this->textBox4->Margin = System::Windows::Forms::Padding(4);
+			this->textBox4->Name = L"textBox4";
+			this->textBox4->Size = System::Drawing::Size(88, 40);
+			this->textBox4->TabIndex = 15;
+			this->textBox4->Text = L"10";
 			// 
 			// MyForm
 			// 
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::None;
-			this->ClientSize = System::Drawing::Size(1249, 747);
+			this->ClientSize = System::Drawing::Size(1674, 679);
+			this->Controls->Add(this->textBox4);
+			this->Controls->Add(this->textBox3);
+			this->Controls->Add(this->label10);
+			this->Controls->Add(this->label9);
+			this->Controls->Add(this->pictureBox1);
 			this->Controls->Add(this->label8);
 			this->Controls->Add(this->label7);
 			this->Controls->Add(this->label6);
@@ -206,29 +252,54 @@ namespace CppWinForm1 {
 			this->Controls->Add(this->label1);
 			this->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.875F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->Margin = System::Windows::Forms::Padding(4);
 			this->Name = L"MyForm";
-			this->Text = L"MyForm";
-			this->Load += gcnew System::EventHandler(this, &MyForm::MyForm_Load);
+			this->Text = L"Калькулятор и графики функций";
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
-
 		}
 #pragma endregion
+
+	private: double ParseDouble(std::string s, double defVal) {
+		if (s.empty()) return defVal;
+		for (size_t i = 0; i < s.length(); i++) {
+			if (s[i] == ',') s[i] = '.';
+		}
+		size_t idx = 0;
+		double val = std::stod(s, &idx);
+		if (idx != s.length()) throw std::runtime_error("Некорректное число в параметрах");
+		return val;
+	}
+
+	private: float ToScreenX(double x, double xMin, double xMax, int w) {
+		return (float)((x - xMin) / (xMax - xMin) * w);
+	}
+
+	private: float ToScreenY(double y, double yMin, double yMax, int h) {
+		return (float)(h - (y - yMin) / (yMax - yMin) * h);
+	}
+
+	private: double GetGridStep(double range) {
+		double rough = range / 10.0;
+		double power = std::pow(10.0, std::floor(std::log10(rough)));
+		double norm = rough / power;
+		if (norm < 1.5) return 1.0 * power;
+		if (norm < 3.5) return 2.0 * power;
+		if (norm < 7.5) return 5.0 * power;
+		return 10.0 * power;
+	}
+
 	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
 		std::string expr = msclr::interop::marshal_as<std::string>(textBox1->Text);
 		std::string x_str = msclr::interop::marshal_as<std::string>(textBox2->Text);
+		std::string xmin_str = msclr::interop::marshal_as<std::string>(textBox3->Text);
+		std::string xmax_str = msclr::interop::marshal_as<std::string>(textBox4->Text);
 
 		try {
-			double x = 0.0;
-			if (!x_str.empty()) {
-				for (char& ch : x_str) if (ch == ',') ch = '.';
-				size_t idx = 0;
-				x = std::stod(x_str, &idx);
-				if (idx != x_str.length()) {
-					throw std::runtime_error("Некорректное число в поле X");
-				}
-			}
+			double x = ParseDouble(x_str, 0.0);
+			double xMin = ParseDouble(xmin_str, -10.0);
+			double xMax = ParseDouble(xmax_str, 10.0);
 
 			Calculator calc;
 			calc.set_expression(expr);
@@ -238,33 +309,128 @@ namespace CppWinForm1 {
 			label6->Text = gcnew System::String(calc.post_to_inf().c_str());
 
 			label7->ForeColor = System::Drawing::Color::Black;
-			label7->Text = "Ответ:";
-			label8->Text = result.ToString();
+			label7->Text = L"Итоговый результат:";
+			label8->Text = result.ToString("G10");
+
+			DrawGraph(calc, xMin, xMax, x, result);
 		}
 		catch (const std::exception& ex) {
 			label5->Text = "-";
 			label6->Text = "-";
-
 			label8->Text = "";
+
 			label7->ForeColor = System::Drawing::Color::Red;
-			label7->Text = "Ошибка: " + gcnew System::String(ex.what());
+			label7->Text = L"Ошибка: " + gcnew System::String(ex.what());
+			pictureBox1->Image = nullptr;
 		}
 	}
+
+	private: void DrawGraph(Calculator& calc, double xMin, double xMax, double targetX, double targetY) {
+		if (xMin >= xMax) throw std::runtime_error("Xmin должен быть меньше Xmax");
+
+		int w = pictureBox1->Width;
+		int h = pictureBox1->Height;
+		Bitmap^ bmp = gcnew Bitmap(w, h);
+		Graphics^ g = Graphics::FromImage(bmp);
+		g->Clear(Color::White);
+		g->SmoothingMode = System::Drawing::Drawing2D::SmoothingMode::AntiAlias;
+
+		// Равномерный масштаб по X и Y (одинаковая цена деления по обеим осям, ось X по центру)
+		double xRange = xMax - xMin;
+		double yRange = xRange * ((double)h / (double)w);
+		double yMin = -yRange / 2.0;
+		double yMax = yRange / 2.0;
+
+		int steps = w * 4;
+		double dx = xRange / steps;
+		std::vector<double> xs(steps + 1), ys(steps + 1);
+		std::vector<bool> valid(steps + 1, false);
+
+		for (int i = 0; i <= steps; i++) {
+			double x = xMin + i * dx;
+			xs[i] = x;
+			try {
+				double y = calc.CalcPost(x);
+				if (std::isfinite(y)) {
+					ys[i] = y;
+					valid[i] = true;
+				}
+			}
+			catch (...) {
+				valid[i] = false;
+			}
+		}
+
+		// Квадратная сетка с привязкой к круглым числам
+		Pen^ gridPen = gcnew Pen(Color::FromArgb(230, 230, 230), 1.0f);
+		double step = GetGridStep(xRange);
+
+		double startX = std::ceil(xMin / step) * step;
+		for (double gx = startX; gx <= xMax; gx += step) {
+			float sx = ToScreenX(gx, xMin, xMax, w);
+			g->DrawLine(gridPen, sx, 0.0f, sx, (float)h);
+		}
+
+		double startY = std::ceil(yMin / step) * step;
+		for (double gy = startY; gy <= yMax; gy += step) {
+			float sy = ToScreenY(gy, yMin, yMax, h);
+			g->DrawLine(gridPen, 0.0f, sy, (float)w, sy);
+		}
+
+		// Оси X и Y
+		Pen^ axisPen = gcnew Pen(Color::Black, 1.5f);
+		if (yMin <= 0 && yMax >= 0) {
+			float y0 = ToScreenY(0, yMin, yMax, h);
+			g->DrawLine(axisPen, 0.0f, y0, (float)w, y0);
+		}
+		if (xMin <= 0 && xMax >= 0) {
+			float x0 = ToScreenX(0, xMin, xMax, w);
+			g->DrawLine(axisPen, x0, 0.0f, x0, (float)h);
+		}
+
+		// График функции с аккуратной обрезкой у границ
+		Pen^ graphPen = gcnew Pen(Color::RoyalBlue, 2.2f);
+		for (int i = 0; i < steps; i++) {
+			if (valid[i] && valid[i + 1]) {
+				// Пропускаем разрывы асимптот (например, у tg(x) или 1/x)
+				if (ys[i] * ys[i + 1] < 0 && std::fabs(ys[i + 1] - ys[i]) > yRange) {
+					continue;
+				}
+				if ((ys[i] >= yMin && ys[i] <= yMax) || (ys[i + 1] >= yMin && ys[i + 1] <= yMax)) {
+					double y1 = std::fmax(yMin, std::fmin(yMax, ys[i]));
+					double y2 = std::fmax(yMin, std::fmin(yMax, ys[i + 1]));
+					g->DrawLine(
+						graphPen,
+						ToScreenX(xs[i], xMin, xMax, w),
+						ToScreenY(y1, yMin, yMax, h),
+						ToScreenX(xs[i + 1], xMin, xMax, w),
+						ToScreenY(y2, yMin, yMax, h)
+					);
+				}
+			}
+		}
+
+		// Красная точка (x, f(x))
+		if (std::isfinite(targetY) && targetX >= xMin && targetX <= xMax && targetY >= yMin && targetY <= yMax) {
+			float px = ToScreenX(targetX, xMin, xMax, w);
+			float py = ToScreenY(targetY, yMin, yMax, h);
+			g->FillEllipse(Brushes::Crimson, px - 4.0f, py - 4.0f, 8.0f, 8.0f);
+		}
+
+		// Подписи диапазонов и шага сетки
+		System::Drawing::Font^ font = gcnew System::Drawing::Font("Segoe UI", 8.5f);
+		Brush^ brush = Brushes::DimGray;
+		g->DrawString("X: [" + xMin.ToString("F1") + "; " + xMax.ToString("F1") + "]   Шаг клетки: " + step.ToString("G4"), font, brush, 8.0f, (float)(h - 22));
+		g->DrawString("Y max: " + yMax.ToString("F2"), font, brush, 8.0f, 6.0f);
+		g->DrawString("Y min: " + yMin.ToString("F2"), font, brush, 8.0f, (float)(h - 40));
+
+		pictureBox1->Image = bmp;
+	}
+
 	private: System::Void textBox1_KeyPress(System::Object^ sender, System::Windows::Forms::KeyPressEventArgs^ e) {
 		if (e->KeyChar == 13) {
 			button1_Click(sender, e);
 		}
-	}	
-	private: System::Void label1_Click(System::Object^ sender, System::EventArgs^ e) {
 	}
-private: System::Void label2_Click(System::Object^ sender, System::EventArgs^ e) {
-}
-private: System::Void label5_Click(System::Object^ sender, System::EventArgs^ e) {
-}
-
-private: System::Void label7_Click(System::Object^ sender, System::EventArgs^ e) {
-}
-private: System::Void MyForm_Load(System::Object^ sender, System::EventArgs^ e) {
-}
-};
+	};
 }
