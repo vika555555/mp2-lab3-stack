@@ -46,6 +46,10 @@ namespace CppWinForm1 {
 	private: System::Windows::Forms::Label^ label10;
 	private: System::Windows::Forms::TextBox^ textBox3;
 	private: System::Windows::Forms::TextBox^ textBox4;
+	private: System::Windows::Forms::Label^ label11;
+	private: System::Windows::Forms::Label^ label12;
+	private: System::Windows::Forms::TextBox^ textBox5;
+	private: System::Windows::Forms::TextBox^ textBox6;
 
 	private:
 		System::ComponentModel::Container^ components;
@@ -69,6 +73,10 @@ namespace CppWinForm1 {
 			this->label10 = (gcnew System::Windows::Forms::Label());
 			this->textBox3 = (gcnew System::Windows::Forms::TextBox());
 			this->textBox4 = (gcnew System::Windows::Forms::TextBox());
+			this->label11 = (gcnew System::Windows::Forms::Label());
+			this->label12 = (gcnew System::Windows::Forms::Label());
+			this->textBox5 = (gcnew System::Windows::Forms::TextBox());
+			this->textBox6 = (gcnew System::Windows::Forms::TextBox());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			this->SuspendLayout();
 			// 
@@ -111,6 +119,7 @@ namespace CppWinForm1 {
 			this->textBox2->Size = System::Drawing::Size(88, 40);
 			this->textBox2->TabIndex = 3;
 			this->textBox2->Text = L"0";
+			this->textBox2->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &MyForm::textBox1_KeyPress);
 			// 
 			// label2
 			// 
@@ -195,7 +204,7 @@ namespace CppWinForm1 {
 			// label9
 			// 
 			this->label9->AutoSize = true;
-			this->label9->Location = System::Drawing::Point(1099, 398);
+			this->label9->Location = System::Drawing::Point(749, 398);
 			this->label9->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label9->Name = L"label9";
 			this->label9->Size = System::Drawing::Size(82, 33);
@@ -205,7 +214,7 @@ namespace CppWinForm1 {
 			// label10
 			// 
 			this->label10->AutoSize = true;
-			this->label10->Location = System::Drawing::Point(1099, 460);
+			this->label10->Location = System::Drawing::Point(749, 460);
 			this->label10->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label10->Name = L"label10";
 			this->label10->Size = System::Drawing::Size(90, 33);
@@ -214,26 +223,72 @@ namespace CppWinForm1 {
 			// 
 			// textBox3
 			// 
-			this->textBox3->Location = System::Drawing::Point(1259, 395);
+			this->textBox3->Location = System::Drawing::Point(875, 395);
 			this->textBox3->Margin = System::Windows::Forms::Padding(4);
 			this->textBox3->Name = L"textBox3";
 			this->textBox3->Size = System::Drawing::Size(88, 40);
 			this->textBox3->TabIndex = 14;
 			this->textBox3->Text = L"-10";
+			this->textBox3->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &MyForm::textBox1_KeyPress);
 			// 
 			// textBox4
 			// 
-			this->textBox4->Location = System::Drawing::Point(1259, 460);
+			this->textBox4->Location = System::Drawing::Point(875, 460);
 			this->textBox4->Margin = System::Windows::Forms::Padding(4);
 			this->textBox4->Name = L"textBox4";
 			this->textBox4->Size = System::Drawing::Size(88, 40);
 			this->textBox4->TabIndex = 15;
 			this->textBox4->Text = L"10";
+			this->textBox4->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &MyForm::textBox1_KeyPress);
+			// 
+			// label11
+			// 
+			this->label11->AutoSize = true;
+			this->label11->Location = System::Drawing::Point(1040, 398);
+			this->label11->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->label11->Name = L"label11";
+			this->label11->Size = System::Drawing::Size(82, 33);
+			this->label11->TabIndex = 16;
+			this->label11->Text = L"Ymin";
+			// 
+			// label12
+			// 
+			this->label12->AutoSize = true;
+			this->label12->Location = System::Drawing::Point(1040, 460);
+			this->label12->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->label12->Name = L"label12";
+			this->label12->Size = System::Drawing::Size(90, 33);
+			this->label12->TabIndex = 17;
+			this->label12->Text = L"Ymax";
+			// 
+			// textBox5
+			// 
+			this->textBox5->Location = System::Drawing::Point(1166, 395);
+			this->textBox5->Margin = System::Windows::Forms::Padding(4);
+			this->textBox5->Name = L"textBox5";
+			this->textBox5->Size = System::Drawing::Size(88, 40);
+			this->textBox5->TabIndex = 18;
+			this->textBox5->Text = L"-10";
+			this->textBox5->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &MyForm::textBox1_KeyPress);
+			// 
+			// textBox6
+			// 
+			this->textBox6->Location = System::Drawing::Point(1166, 460);
+			this->textBox6->Margin = System::Windows::Forms::Padding(4);
+			this->textBox6->Name = L"textBox6";
+			this->textBox6->Size = System::Drawing::Size(88, 40);
+			this->textBox6->TabIndex = 19;
+			this->textBox6->Text = L"10";
+			this->textBox6->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &MyForm::textBox1_KeyPress);
 			// 
 			// MyForm
 			// 
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::None;
 			this->ClientSize = System::Drawing::Size(1674, 679);
+			this->Controls->Add(this->textBox6);
+			this->Controls->Add(this->textBox5);
+			this->Controls->Add(this->label12);
+			this->Controls->Add(this->label11);
 			this->Controls->Add(this->textBox4);
 			this->Controls->Add(this->textBox3);
 			this->Controls->Add(this->label10);
@@ -295,11 +350,15 @@ namespace CppWinForm1 {
 		std::string x_str = msclr::interop::marshal_as<std::string>(textBox2->Text);
 		std::string xmin_str = msclr::interop::marshal_as<std::string>(textBox3->Text);
 		std::string xmax_str = msclr::interop::marshal_as<std::string>(textBox4->Text);
+		std::string ymin_str = msclr::interop::marshal_as<std::string>(textBox5->Text);
+		std::string ymax_str = msclr::interop::marshal_as<std::string>(textBox6->Text);
 
 		try {
 			double x = ParseDouble(x_str, 0.0);
 			double xMin = ParseDouble(xmin_str, -10.0);
 			double xMax = ParseDouble(xmax_str, 10.0);
+			double yMin = ParseDouble(ymin_str, -10.0);
+			double yMax = ParseDouble(ymax_str, 10.0);
 
 			Calculator calc;
 			calc.set_expression(expr);
@@ -312,7 +371,7 @@ namespace CppWinForm1 {
 			label7->Text = L"Итоговый результат:";
 			label8->Text = result.ToString("G10");
 
-			DrawGraph(calc, xMin, xMax, x, result);
+			DrawGraph(calc, xMin, xMax, yMin, yMax, x, result);
 		}
 		catch (const std::exception& ex) {
 			label5->Text = "-";
@@ -325,8 +384,9 @@ namespace CppWinForm1 {
 		}
 	}
 
-	private: void DrawGraph(Calculator& calc, double xMin, double xMax, double targetX, double targetY) {
+	private: void DrawGraph(Calculator& calc, double xMin, double xMax, double yMin, double yMax, double targetX, double targetY) {
 		if (xMin >= xMax) throw std::runtime_error("Xmin должен быть меньше Xmax");
+		if (yMin >= yMax) throw std::runtime_error("Ymin должен быть меньше Ymax");
 
 		int w = pictureBox1->Width;
 		int h = pictureBox1->Height;
@@ -335,11 +395,8 @@ namespace CppWinForm1 {
 		g->Clear(Color::White);
 		g->SmoothingMode = System::Drawing::Drawing2D::SmoothingMode::AntiAlias;
 
-		// Равномерный масштаб по X и Y (одинаковая цена деления по обеим осям, ось X по центру)
 		double xRange = xMax - xMin;
-		double yRange = xRange * ((double)h / (double)w);
-		double yMin = -yRange / 2.0;
-		double yMax = yRange / 2.0;
+		double yRange = yMax - yMin;
 
 		int steps = w * 4;
 		double dx = xRange / steps;
@@ -361,18 +418,19 @@ namespace CppWinForm1 {
 			}
 		}
 
-		// Квадратная сетка с привязкой к круглым числам
+		// Координатная сетка с привязкой к круглым числам по X и Y
 		Pen^ gridPen = gcnew Pen(Color::FromArgb(230, 230, 230), 1.0f);
-		double step = GetGridStep(xRange);
+		double stepX = GetGridStep(xRange);
+		double stepY = GetGridStep(yRange);
 
-		double startX = std::ceil(xMin / step) * step;
-		for (double gx = startX; gx <= xMax; gx += step) {
+		double startX = std::ceil(xMin / stepX) * stepX;
+		for (double gx = startX; gx <= xMax; gx += stepX) {
 			float sx = ToScreenX(gx, xMin, xMax, w);
 			g->DrawLine(gridPen, sx, 0.0f, sx, (float)h);
 		}
 
-		double startY = std::ceil(yMin / step) * step;
-		for (double gy = startY; gy <= yMax; gy += step) {
+		double startY = std::ceil(yMin / stepY) * stepY;
+		for (double gy = startY; gy <= yMax; gy += stepY) {
 			float sy = ToScreenY(gy, yMin, yMax, h);
 			g->DrawLine(gridPen, 0.0f, sy, (float)w, sy);
 		}
@@ -420,9 +478,9 @@ namespace CppWinForm1 {
 		// Подписи диапазонов и шага сетки
 		System::Drawing::Font^ font = gcnew System::Drawing::Font("Segoe UI", 8.5f);
 		Brush^ brush = Brushes::DimGray;
-		g->DrawString("X: [" + xMin.ToString("F1") + "; " + xMax.ToString("F1") + "]   Шаг клетки: " + step.ToString("G4"), font, brush, 8.0f, (float)(h - 22));
-		g->DrawString("Y max: " + yMax.ToString("F2"), font, brush, 8.0f, 6.0f);
-		g->DrawString("Y min: " + yMin.ToString("F2"), font, brush, 8.0f, (float)(h - 40));
+		g->DrawString("X: [" + xMin.ToString("G4") + "; " + xMax.ToString("G4") + "] (шаг " + stepX.ToString("G4") + ")   " +
+			"Y: [" + yMin.ToString("G4") + "; " + yMax.ToString("G4") + "] (шаг " + stepY.ToString("G4") + ")",
+			font, brush, 8.0f, (float)(h - 22));
 
 		pictureBox1->Image = bmp;
 	}
